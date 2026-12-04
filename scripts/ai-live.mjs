@@ -26,15 +26,14 @@ try {
   model = typeof readinessBody?.model === "string" ? readinessBody.model : null;
 
   if (!configured) {
-    throw new Error("OPENAI_API_KEY não está ativa no ambiente implantado.");
+    throw new Error("O chat do site não está ligado ao Assistente Octopus.");
   }
 
   const response = await fetch(new URL("/api/ai", baseUrl), {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      message: "Teste técnico de disponibilidade. Responda apenas com OCTOPUS_OK.",
-      history: []
+      message: "Oi! Em uma frase, o que a Octopus IA faz?"
     }),
     signal: AbortSignal.timeout(70000)
   });
@@ -53,12 +52,12 @@ try {
       upstreamCode = typeof parsed?.upstreamCode === "string" ? parsed.upstreamCode : null;
       upstreamType = typeof parsed?.upstreamType === "string" ? parsed.upstreamType : null;
     } catch {}
-    throw new Error(`Endpoint de IA respondeu HTTP ${response.status}.`);
+    throw new Error(`Endpoint do chat respondeu HTTP ${response.status}.`);
   }
 
   if (!normalized) throw new Error("Endpoint de IA retornou resposta vazia.");
-  if (!normalized.includes("OCTOPUS_OK")) {
-    throw new Error("Endpoint respondeu, mas não entregou o conteúdo solicitado pelo teste.");
+  if (normalized.length < 15) {
+    throw new Error("Endpoint respondeu, mas a resposta é curta demais para ser do assistente.");
   }
   if (/não consegui gerar uma resposta visível|não foi possível concluir a resposta|tente novamente/i.test(normalized)) {
     throw new Error("Endpoint retornou mensagem de fallback em vez da resposta da IA.");
@@ -80,7 +79,7 @@ const report = sanitizeValue({
   durationMs: Date.now() - started,
   summary: { total: 1, passed: status === "PASS" ? 1 : 0, failed: status === "FAIL" ? 1 : 0, warned: 0 },
   cases: [{
-    name: "openai-live-conversation",
+    name: "assistente-live-conversation",
     status,
     configured,
     model,

@@ -1,25 +1,33 @@
+import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
-import { OCTOPUS_ASSISTANT_INSTRUCTIONS } from "../../../lib/octopus-knowledge";
-import { logChatTurn, validSession } from "../../../lib/chat-log";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-type ClientMessage = { role: "user" | "assistant"; content: string };
+// O chat do site conversa com o Assistente Octopus (Núcleo Octopus, canal Web Chat).
+// O assistente guarda o histórico da conversa pela sessão, usa a base oficial da Octopus,
+// colhe o contato e marca o diagnóstico na agenda. Este endpoint só repassa a mensagem
+// e espera a resposta: POST /api/v1/webchat/messages e GET /api/v1/webchat/requests/:id.
+const ASSISTENTE_URL = (process.env.ASSISTENTE_URL || "https://assistente.octopusia.org").replace(/\/+$/, "");
+
 type Bucket = { count: number; resetAt: number };
-type OpenAIContent = { type?: string; text?: string; refusal?: string };
-type OpenAIOutput = { type?: string; content?: OpenAIContent[] };
-type OpenAIResponsePayload = {
-  id?: string;
+type WebchatMessage = { role?: string; text?: string; options?: { label?: string; value?: string }[] };
+type WebchatRequest = {
+  requestId?: string;
   status?: string;
-  output_text?: string;
-  output?: OpenAIOutput[];
-  error?: { code?: string; type?: string; message?: string } | null;
+  completed?: boolean;
+  failed?: boolean;
+  messages?: WebchatMessage[];
+  pollAfterMs?: number;
+  error?: { code?: string; message?: string };
 };
 
 const buckets = new Map<string, Bucket>();
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_REQUESTS = 20;
+const SESSION_ID = /^[A-Za-z0-9_-]{16,128}$/;
+const ANSWER_DEADLINE_MS = 50000;
+const WAIT_MS = 8000;
 
 function clientKey(request: Request) {
   return request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || request.headers.get("x-real-ip") || "anonymous";
@@ -29,164 +37,115 @@ function rateLimited(key: string) {
   const now = Date.now();
   const current = buckets.get(key);
   if (!current || current.resetAt <= now) {
+    if (buckets.size > 5000) buckets.clear();
     buckets.set(key, { count: 1, resetAt: now + WINDOW_MS });
     return false;
   }
   current.count += 1;
-  buckets.set(key, current);
   return current.count > MAX_REQUESTS;
 }
 
-function validHistory(value: unknown): ClientMessage[] {
-  if (!Array.isArray(value)) return [];
-  return value
-    .filter((item): item is ClientMessage => {
-      if (!item || typeof item !== "object") return false;
-      const record = item as Record<string, unknown>;
-      return (record.role === "user" || record.role === "assistant") && typeof record.content === "string";
+// Texto das respostas; se o assistente oferecer opções, elas viram uma lista simples.
+function answerText(messages: WebchatMessage[] = []) {
+  return messages
+    .map((message) => {
+      const text = typeof message.text === "string" ? message.text.trim() : "";
+      const options = (message.options || []).map((option) => option.label?.trim()).filter(Boolean);
+      return [text, ...options.map((label) => `- ${label}`)].filter(Boolean).join("\n");
     })
-    .map((item) => ({ role: item.role, content: item.content.slice(0, 3000) }))
-    .slice(-8);
+    .filter(Boolean)
+    .join("\n\n")
+    .trim();
 }
 
-function extractResponseText(payload: OpenAIResponsePayload | null) {
-  if (!payload) return "";
-  if (typeof payload.output_text === "string" && payload.output_text.trim()) return payload.output_text.trim();
-
-  const parts: string[] = [];
-  for (const item of payload.output || []) {
-    if (!Array.isArray(item.content)) continue;
-    for (const content of item.content) {
-      if (typeof content.text === "string" && content.text.trim()) parts.push(content.text.trim());
-      else if (typeof content.refusal === "string" && content.refusal.trim()) parts.push(content.refusal.trim());
-    }
-  }
-  return parts.join("\n").trim();
-}
-
-function safeUpstreamError(payload: OpenAIResponsePayload | null, status: number) {
-  return {
-    upstreamStatus: status || null,
-    upstreamCode: typeof payload?.error?.code === "string" ? payload.error.code.slice(0, 80) : null,
-    upstreamType: typeof payload?.error?.type === "string" ? payload.error.type.slice(0, 80) : null
-  };
-}
-
-function diagnosticErrorResponse(
-  error: string,
-  errorCode: string,
-  status: number,
-  details: { upstreamStatus: number | null; upstreamCode: string | null; upstreamType: string | null }
-) {
-  return NextResponse.json({ error, errorCode, ...details }, {
+function errorResponse(error: string, errorCode: string, status: number, upstreamStatus: number | null = null) {
+  return NextResponse.json({ error, errorCode, upstreamStatus }, {
     status,
     headers: {
       "Cache-Control": "no-store",
       "X-Octopus-AI-Error": errorCode,
-      ...(details.upstreamStatus ? { "X-Octopus-AI-Upstream-Status": String(details.upstreamStatus) } : {})
+      ...(upstreamStatus ? { "X-Octopus-AI-Upstream-Status": String(upstreamStatus) } : {})
     }
   });
+}
+
+async function readJson(response: Response) {
+  return await response.json().catch(() => null) as WebchatRequest | null;
 }
 
 export async function GET() {
   return NextResponse.json({
     ok: true,
-    configured: Boolean(process.env.OPENAI_API_KEY),
-    model: process.env.OPENAI_MODEL || "gpt-5.6"
+    configured: Boolean(ASSISTENTE_URL),
+    model: "assistente-octopus"
   }, { headers: { "Cache-Control": "no-store" } });
 }
 
 export async function POST(request: Request) {
   try {
     if (rateLimited(clientKey(request))) {
-      return NextResponse.json({ error: "Muitas solicitações em sequência. Aguarde alguns minutos e tente novamente." }, { status: 429 });
+      return NextResponse.json({ error: "Muitas mensagens em sequência. Aguarde alguns minutos e tente novamente." }, { status: 429 });
     }
 
-    const apiKey = process.env.OPENAI_API_KEY;
-    if (!apiKey) {
-      return NextResponse.json({ error: "A IA do site ainda não está configurada neste ambiente." }, { status: 503 });
-    }
-
-    const body = await request.json().catch(() => null) as { message?: unknown; history?: unknown; session?: unknown } | null;
+    const body = await request.json().catch(() => null) as { message?: unknown; session?: unknown } | null;
     const message = typeof body?.message === "string" ? body.message.trim().slice(0, 3000) : "";
     if (!message) {
-      return NextResponse.json({ error: "Digite uma pergunta para continuar." }, { status: 400 });
+      return NextResponse.json({ error: "Digite uma mensagem para continuar." }, { status: 400 });
     }
-
-    const history = validHistory(body?.history);
-    const model = process.env.OPENAI_MODEL || "gpt-5.6";
+    const sessionId = typeof body?.session === "string" && SESSION_ID.test(body.session) ? body.session : randomUUID();
+    const requestId = randomUUID();
+    const deadline = Date.now() + ANSWER_DEADLINE_MS;
 
     let upstream: Response;
     try {
-      upstream = await fetch("https://api.openai.com/v1/responses", {
+      upstream = await fetch(`${ASSISTENTE_URL}/api/v1/webchat/messages`, {
         method: "POST",
-        headers: {
-          Authorization: `Bearer ${apiKey}`,
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          model,
-          instructions: OCTOPUS_ASSISTANT_INSTRUCTIONS,
-          input: [...history, { role: "user", content: message }],
-          max_output_tokens: 1200,
-          store: false
-        }),
-        signal: AbortSignal.timeout(60000),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sessionId, requestId, text: message }),
+        signal: AbortSignal.timeout(15000),
         cache: "no-store"
       });
     } catch (error) {
-      const errorName = error instanceof Error ? error.name.slice(0, 80) : "UnknownError";
-      console.error("AI transport failed", { errorName });
-      return diagnosticErrorResponse(
-        "Não foi possível conectar ao serviço de IA agora.",
-        "OPENAI_TRANSPORT_ERROR",
-        503,
-        { upstreamStatus: null, upstreamCode: null, upstreamType: errorName }
-      );
+      console.error("Assistente transport failed", { errorName: error instanceof Error ? error.name : "UnknownError" });
+      return errorResponse("Não foi possível falar com o assistente agora.", "ASSISTENTE_TRANSPORT_ERROR", 503);
     }
 
-    const payload = await upstream.json().catch(() => null) as OpenAIResponsePayload | null;
-    if (!upstream.ok) {
-      const details = safeUpstreamError(payload, upstream.status);
-      console.error("AI upstream request failed", details);
-      return diagnosticErrorResponse(
-        "A IA não conseguiu concluir a solicitação agora.",
-        "OPENAI_UPSTREAM_ERROR",
-        424,
-        details
-      );
+    let result = await readJson(upstream);
+    if (!upstream.ok || !result) {
+      console.error("Assistente rejected the message", { status: upstream.status, code: result?.error?.code || null });
+      return errorResponse("O assistente não conseguiu receber a mensagem agora.", "ASSISTENTE_UPSTREAM_ERROR", 424, upstream.status);
     }
 
-    const answer = extractResponseText(payload);
+    while (!result.completed && !result.failed && Date.now() < deadline) {
+      const waitMs = Math.min(WAIT_MS, Math.max(deadline - Date.now(), 0));
+      const url = `${ASSISTENTE_URL}/api/v1/webchat/requests/${encodeURIComponent(requestId)}?sessionId=${encodeURIComponent(sessionId)}&waitMs=${waitMs}`;
+      try {
+        const poll = await fetch(url, { signal: AbortSignal.timeout(waitMs + 5000), cache: "no-store" });
+        const next = await readJson(poll);
+        if (poll.ok && next) result = next;
+        else await new Promise((resolve) => setTimeout(resolve, 500));
+      } catch {
+        await new Promise((resolve) => setTimeout(resolve, 500));
+      }
+    }
+
+    const answer = answerText(result.messages);
     if (!answer) {
-      console.error("AI upstream returned no text", {
-        responseId: payload?.id || null,
-        status: payload?.status || null
-      });
-      return diagnosticErrorResponse(
-        "A IA concluiu o processamento, mas não retornou texto. Tente novamente.",
-        "EMPTY_OUTPUT",
-        422,
-        { upstreamStatus: upstream.status, upstreamCode: null, upstreamType: payload?.status || null }
-      );
+      if (!result.completed && !result.failed) {
+        return errorResponse("O assistente está demorando para responder. Tente de novo em instantes.", "ASSISTENTE_TIMEOUT", 504);
+      }
+      return errorResponse("O assistente não conseguiu responder agora. Tente novamente.", "EMPTY_OUTPUT", 422);
     }
-
-    await logChatTurn({ session: validSession(body?.session), question: message, answer });
 
     return new Response(answer, {
       headers: {
         "Content-Type": "text/plain; charset=utf-8",
-        "Cache-Control": "no-store, no-cache, must-revalidate"
+        "Cache-Control": "no-store, no-cache, must-revalidate",
+        "X-Octopus-Session": sessionId
       }
     });
   } catch (error) {
-    const errorName = error instanceof Error ? error.name.slice(0, 80) : "UnknownError";
-    console.error("AI route failed", { errorName });
-    return diagnosticErrorResponse(
-      "A IA encontrou uma falha interna temporária.",
-      "AI_ROUTE_ERROR",
-      500,
-      { upstreamStatus: null, upstreamCode: null, upstreamType: errorName }
-    );
+    console.error("AI route failed", { errorName: error instanceof Error ? error.name.slice(0, 80) : "UnknownError" });
+    return errorResponse("O chat encontrou uma falha interna temporária.", "AI_ROUTE_ERROR", 500);
   }
 }

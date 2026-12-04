@@ -13,7 +13,7 @@ export default function PrivacyPage() {
       <div className="wrap">
         <span className="eyebrow">LGPD</span>
         <h1>Política de Privacidade</h1>
-        <p className="updated">Última atualização: novembro de 2026</p>
+        <p className="updated">Última atualização: dezembro de 2026</p>
 
         <h2>1. Quem somos</h2>
         <p>A <strong>OCTOPUS IA</strong> é o nome fantasia da {CONTACT.legalName}{CONTACT.cnpj ? `, CNPJ ${CONTACT.cnpj}` : ""}, com sede em Belo Horizonte/MG. Desenvolvemos e operamos sistemas com inteligência artificial para empresas.</p>
@@ -28,26 +28,26 @@ export default function PrivacyPage() {
             <thead><tr><th>Situação</th><th>Dados</th><th>Para quê</th><th>Base legal (LGPD)</th></tr></thead>
             <tbody>
               <tr><td>Formulário de contato</td><td>Nome, empresa, e-mail ou WhatsApp e a mensagem</td><td>Responder, fazer orçamentos e propostas</td><td>Procedimentos preliminares a contrato (art. 7º, V)</td></tr>
-              <tr><td>Conversa com a IA do site</td><td>O texto que você digita e as respostas, sem identificação (e-mails, telefones e documentos são apagados automaticamente)</td><td>Gerar a resposta e entender o que os visitantes perguntam, para melhorar o serviço</td><td>Legítimo interesse (art. 7º, IX)</td></tr>
-              <tr><td>Envio da conversa para a equipe</td><td>Nome, e-mail ou WhatsApp e a conversa com a IA, quando você pede para enviá-la</td><td>Responder ao seu pedido com o contexto da conversa</td><td>Procedimentos preliminares a contrato (art. 7º, V)</td></tr>
+              <tr><td>Conversa com o assistente do site ou do WhatsApp</td><td>O texto que você escreve e as respostas</td><td>Responder, entender o seu pedido e melhorar o atendimento</td><td>Legítimo interesse (art. 7º, IX)</td></tr>
+              <tr><td>Diagnóstico marcado na conversa</td><td>Nome, empresa, e-mail, WhatsApp e o horário escolhido</td><td>Marcar o diagnóstico, enviar o convite da reunião e falar com você</td><td>Procedimentos preliminares a contrato (art. 7º, V)</td></tr>
               <tr><td>Clientes e fornecedores</td><td>Dados de contato dos representantes, cobrança e notas fiscais</td><td>Executar o contrato e cumprir obrigações fiscais</td><td>Execução de contrato e obrigação legal (art. 7º, V e II)</td></tr>
               <tr><td>Prospecção comercial</td><td>Nome, cargo, empresa e contatos profissionais de fontes públicas</td><td>Apresentar nossos serviços a empresas que podem se interessar</td><td>Legítimo interesse (art. 7º, IX)</td></tr>
               <tr><td>Navegação</td><td>Endereço IP e dados técnicos de acesso</td><td>Manter o site funcionando e seguro</td><td>Legítimo interesse (art. 7º, IX)</td></tr>
             </tbody>
           </table>
         </div>
-        <p>Na prospecção usamos apenas dados profissionais, e toda mensagem comercial traz uma forma simples de pedir para não receber mais contatos. Não coletamos de propósito dados sensíveis nem dados de crianças. Não envie senhas, documentos pessoais ou dados sensíveis pela IA do site.</p>
+        <p>Na prospecção usamos apenas dados profissionais, e toda mensagem comercial traz uma forma simples de pedir para não receber mais contatos. Não coletamos de propósito dados sensíveis nem dados de crianças. Não envie senhas, documentos pessoais ou dados sensíveis pelo assistente.</p>
 
         <h2>4. Com quem compartilhamos</h2>
-        <p>Não vendemos dados pessoais. Compartilhamos apenas o necessário com fornecedores que nos ajudam a operar (hospedagem, e-mail, WhatsApp e provedores de inteligência artificial, como a OpenAI, que processa as mensagens enviadas à IA do site), com serviços financeiros e contábeis, e com autoridades quando a lei exigir.</p>
+        <p>Não vendemos dados pessoais. Compartilhamos apenas o necessário com fornecedores que nos ajudam a operar (hospedagem, e-mail, WhatsApp, agenda e videochamada do Google, usados para marcar o diagnóstico, e provedores de inteligência artificial, como a OpenAI, que processa as mensagens enviadas ao assistente), com serviços financeiros e contábeis, e com autoridades quando a lei exigir.</p>
 
         <h2>5. Transferência internacional</h2>
         <p>Alguns fornecedores, especialmente de inteligência artificial, processam dados fora do Brasil, como nos Estados Unidos. Nesses casos usamos os mecanismos previstos na LGPD e na regulamentação da ANPD.</p>
 
         <h2>6. Por quanto tempo guardamos</h2>
         <ul>
-          <li>Conversas com a IA do site, sem identificação: até 90 dias, apagadas automaticamente.</li>
-          <li>Contatos, conversas enviadas à equipe e propostas que não viraram contrato: até 2 anos após o último contato, ou antes, se você pedir a exclusão.</li>
+          <li>Conversas com o assistente: até 1 ano, apagadas automaticamente.</li>
+          <li>Contatos, diagnósticos marcados e propostas que não viraram contrato: até 2 anos após o último contato, ou antes, se você pedir a exclusão.</li>
           <li>Dados de clientes e fornecedores: durante o contrato e pelo prazo exigido pela legislação fiscal e contábil.</li>
           <li>Pedidos para não receber contatos: guardamos o mínimo necessário para não voltar a procurá-lo.</li>
         </ul>
