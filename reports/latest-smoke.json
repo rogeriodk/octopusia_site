@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "kind": "smoke",
   "environment": "homologacao",
-  "commit": "428348728700bd75ba6b1892587e7483dd5d55b3",
+  "commit": "1a5982c8e7fe9e6774d7cf03dcf228c0d5ba10ad",
   "baseUrl": "https://homolog.octopusia.org",
-  "startedAt": "2026-11-16T19:54:58.866Z",
-  "finishedAt": "2026-11-16T19:55:00.346Z",
-  "durationMs": 1480,
+  "startedAt": "2026-12-04T23:46:45.655Z",
+  "finishedAt": "2026-12-04T23:46:46.923Z",
+  "durationMs": 1268,
   "summary": {
     "total": 3,
     "passed": 3,
@@ -17,19 +17,19 @@
     {
       "name": "health",
       "path": "/health",
-      "durationMs": 683,
+      "durationMs": 674,
       "status": "PASS"
     },
     {
       "name": "home",
       "path": "/",
-      "durationMs": 437,
+      "durationMs": 397,
       "status": "PASS"
     },
     {
       "name": "ai-readiness",
       "path": "/api/ai",
-      "durationMs": 354,
+      "durationMs": 192,
       "status": "PASS"
     }
   ]

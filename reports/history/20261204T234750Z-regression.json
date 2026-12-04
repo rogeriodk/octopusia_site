@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "kind": "regression",
+  "environment": "homologacao",
+  "commit": "1a5982c8e7fe9e6774d7cf03dcf228c0d5ba10ad",
+  "startedAt": "2026-12-04T23:47:48.337Z",
+  "finishedAt": "2026-12-04T23:47:49.530Z",
+  "durationMs": 1193,
+  "summary": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0,
+    "warned": 0
+  },
+  "cases": [
+    {
+      "name": "hero",
+      "path": "/",
+      "durationMs": 813,
+      "status": "PASS",
+      "warnings": []
+    },
+    {
+      "name": "solutions",
+      "path": "/",
+      "durationMs": 191,
+      "status": "PASS",
+      "warnings": []
+    },
+    {
+      "name": "interactive-area",
+      "path": "/",
+      "durationMs": 188,
+      "status": "PASS",
+      "warnings": []
+    }
+  ]
+}

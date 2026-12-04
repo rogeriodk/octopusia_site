@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "kind": "ui-live",
   "environment": "homologacao",
-  "commit": "428348728700bd75ba6b1892587e7483dd5d55b3",
+  "commit": "1a5982c8e7fe9e6774d7cf03dcf228c0d5ba10ad",
   "baseUrl": "https://homolog.octopusia.org",
-  "startedAt": "2026-11-16T19:55:42.273Z",
-  "finishedAt": "2026-11-16T19:55:51.143Z",
-  "durationMs": 8870,
+  "startedAt": "2026-12-04T23:47:33.018Z",
+  "finishedAt": "2026-12-04T23:47:48.288Z",
+  "durationMs": 15270,
   "summary": {
     "total": 2,
     "passed": 2,
@@ -18,8 +18,8 @@
       "name": "ai-chat-desktop",
       "viewport": "1440x900",
       "status": "PASS",
-      "durationMs": 3973,
-      "answerPreview": "A OCTOPUS IA cria soluções personalizadas de inteligência artificial, automação e software para resolver problemas reais de negócio.",
+      "durationMs": 7053,
+      "answerPreview": "A Octopus IA automatiza processos de informação com agentes de IA integrados aos sistemas da empresa, respondendo clientes, gerenciando pedidos, lendo documentos e tratando dados f",
       "consoleErrors": [],
       "error": null
     },
@@ -27,8 +27,8 @@
       "name": "ai-chat-mobile",
       "viewport": "390x844",
       "status": "PASS",
-      "durationMs": 4658,
-      "answerPreview": "A OCTOPUS IA cria soluções personalizadas de IA, automação e software para resolver problemas reais de negócio.",
+      "durationMs": 7993,
+      "answerPreview": "A Octopus IA automatiza processos de informação com agentes de IA integrados aos sistemas da empresa, por exemplo, para atendimento ao cliente, gestão de pedidos, documentos e dado",
       "consoleErrors": [],
       "error": null
     }
