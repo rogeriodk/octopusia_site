@@ -18,8 +18,6 @@ O EasyPanel fornece `GIT_SHA` em deployments de repositório; o Dockerfile prese
 No EasyPanel, crie um volume montado em `/app/data` e defina `LEADS_DIR=/app/data/leads`.
 `LEAD_WEBHOOK_URL` (opcional) recebe cada lead em JSON. Canais públicos (e-mail, WhatsApp, CNPJ) ficam em `src/lib/contact.ts`.
 
-## Conversas da IA do site
+## Chat do site (Assistente Octopus)
 
-Cada pergunta e resposta do chat é gravada sem identificação (e-mails, telefones, CPF e CNPJ são trocados por marcadores) em `CHAT_LOG_DIR/chats-AAAA-MM-DD.jsonl` (padrão `/tmp/octopus-chats`). Arquivos com mais de 90 dias são apagados automaticamente. No EasyPanel, use `CHAT_LOG_DIR=/app/data/chats` no mesmo volume dos leads.
-
-Quando o visitante toca em "Enviar esta conversa para a equipe" e consente, a conversa vai junto com o lead (`source: "chat"`, campo `transcript`).
+O chat do site conversa com o Assistente Octopus (`rogeriodk/assistente-octopus`, Web Chat do Núcleo Octopus). `/api/ai` repassa cada mensagem para `ASSISTENTE_URL` (padrão `https://assistente.octopusia.org`) e espera a resposta. O histórico, a base de conhecimento, a coleta do contato e a marcação do diagnóstico ficam no assistente; as conversas e os diagnósticos aparecem no console dele (`/console/octopus`, aba Casos). O site não precisa mais de `OPENAI_API_KEY` nem de `CHAT_LOG_DIR`.

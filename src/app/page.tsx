@@ -126,7 +126,7 @@ export default function Home() {
           <div>
             <span className="eyebrow">DIAGNÓSTICO OCTOPUS</span>
             <h2>Tem um problema que ainda não sabe como automatizar?</h2>
-            <p>Converse com a IA do site. Ela pode organizar seu cenário, identificar oportunidades e sugerir uma arquitetura inicial sem exigir cadastro antes da experiência.</p>
+            <p>Converse com o assistente do site. Ele entende o seu cenário, aponta onde a automação com IA pode ajudar e marca o diagnóstico com a equipe, que termina em uma proposta.</p>
           </div>
           <a className="btn primary" href="#ia">Iniciar diagnóstico <span>→</span></a>
         </div>
@@ -148,7 +148,7 @@ export default function Home() {
             <div className="contactChannels">
               {whatsapp && <a className="channel" href={whatsapp} target="_blank" rel="noopener noreferrer">{icons.whatsapp}<span><strong>WhatsApp</strong><small>Fale direto com a equipe</small></span></a>}
               <a className="channel" href={`mailto:${CONTACT.email}`}>{icons.mail}<span><strong>E-mail</strong><small>{CONTACT.email}</small></span></a>
-              <a className="channel" href="#ia">{icons.spark}<span><strong>IA ao vivo</strong><small>Diagnóstico rápido, sem cadastro</small></span></a>
+              <a className="channel" href="#ia">{icons.spark}<span><strong>IA ao vivo</strong><small>Converse e marque o diagnóstico</small></span></a>
             </div>
           </div>
           <LeadForm />

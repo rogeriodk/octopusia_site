@@ -3,7 +3,7 @@
 export const CONTACT = {
   email: "contato@octopusia.org",
   privacyEmail: "privacidade@octopusia.org",
-  whatsappNumber: "5531998845570",
+  whatsappNumber: "5531988511383",
   legalName: "OCTOPUS IA SISTEMAS LTDA",
   cnpj: "",
   city: "Belo Horizonte · MG",
