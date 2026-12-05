@@ -68,11 +68,11 @@ p{margin:0}
 .btnGhost:hover{border-color:var(--text)}
 
 /* Hero = demonstração */
-.hero{position:relative;overflow:hidden;padding:96px 0 104px}
+.hero{position:relative;overflow:hidden;padding:clamp(28px,6vh,88px) 0 96px}
 .heroGlow{position:absolute;inset:-20% -10% auto;height:720px;pointer-events:none;background:radial-gradient(40% 50% at 30% 30%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 70%),radial-gradient(35% 45% at 72% 22%,color-mix(in srgb,var(--accent-2) 16%,transparent),transparent 70%);filter:blur(30px);opacity:.75}
 .heroInner{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center}
-.hero h1{max-width:920px;margin:22px 0 22px;font-size:clamp(44px,7vw,88px);font-weight:650;letter-spacing:-.05em;line-height:1}
-.hero .lead{max-width:640px;color:var(--muted);font-size:clamp(18px,1.6vw,21px);line-height:1.55;margin-bottom:44px}
+.hero h1{max-width:1120px;margin:clamp(12px,2vh,22px) 0;font-size:clamp(40px,min(6vw,9vh),84px);font-weight:650;letter-spacing:-.05em;line-height:1}
+.hero .lead{max-width:640px;color:var(--muted);font-size:clamp(17px,1.5vw,20px);line-height:1.5;margin-bottom:clamp(20px,3.5vh,40px)}
 
 /* Seções */
 .section{padding:120px 0}
@@ -217,9 +217,9 @@ p{margin:0}
   body{font-size:16px}
   .wrap{width:calc(100% - 32px)}
   .headerInner{height:60px}
-  .hero{padding:56px 0 72px}
-  .hero h1{font-size:44px}
-  .hero .lead{margin-bottom:32px}
+  .hero{padding:28px 0 64px}
+  .hero h1{font-size:clamp(34px,10vw,44px)}
+  .hero .lead{margin-bottom:22px}
   .section{padding:72px 0}
   .sectionHead{margin-bottom:36px}
   .sectionHead p{font-size:17px}
