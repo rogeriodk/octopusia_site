@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { DEMO_EXAMPLES, parsePartialJson, type Demo } from "../lib/demo";
+import { openChat } from "../lib/chat-events";
 import styles from "./LiveDemo.module.css";
 
 type Phase = "running" | "done" | "error";
@@ -12,7 +13,6 @@ type PartialDemo = Partial<Omit<Demo, "entrada" | "resultado">> & {
 type Modelo = { id: string; nome: string; modelo: string };
 type Lane = { modelo: Modelo; phase: Phase; demo: PartialDemo | null; start: number; end: number | null; error: string };
 
-export const CHAT_EVENT = "octopus:chat";
 const COMPARE = "comparar";
 
 function seconds(ms: number) {
@@ -188,10 +188,10 @@ export default function LiveDemo() {
 
   function wantIt() {
     const title = lanes.find((lane) => lane.demo?.titulo)?.demo?.titulo || asked;
-    window.dispatchEvent(new CustomEvent(CHAT_EVENT, {
-      detail: `Vi a demonstração "${title}" no site e quero entender como fica na minha empresa.`
-    }));
-    document.getElementById("ia")?.scrollIntoView({ behavior: "smooth", block: "center" });
+    openChat({
+      context: title,
+      message: `Vi a demonstração "${title}" no site e quero isso na minha empresa. Quero marcar o diagnóstico.`
+    });
   }
 
   const comparing = lanes.length > 1;
@@ -202,101 +202,93 @@ export default function LiveDemo() {
   const main = lanes.find((lane) => lane.phase === "done");
 
   return (
-    <section className={styles.section} id="demo" aria-label="Demonstração ao vivo" data-testid="live-demo">
-      <div className={`wrap ${styles.inner}`}>
-        <div className={styles.intro}>
-          <span className="eyebrow">DEMONSTRAÇÃO AO VIVO</span>
-          <h2>Descreva qualquer processo. A IA monta a solução funcionando, agora.</h2>
-          <p>Conte o que toma tempo na sua empresa. Em segundos você vê a automação rodando com dados de exemplo: o que chega, o que a IA faz e o resultado pronto. Escolha o modelo de IA ou compare três lado a lado.</p>
-        </div>
+    <div className={styles.console} data-testid="live-demo">
+      <form className={styles.form} onSubmit={onSubmit}>
+        <textarea
+          value={pedido}
+          onChange={(event) => setPedido(event.target.value)}
+          onKeyDown={(event) => {
+            if (event.key === "Enter" && !event.shiftKey) {
+              event.preventDefault();
+              run(pedido);
+            }
+          }}
+          placeholder="Ex.: recebo pedidos por e-mail e alguém digita tudo no sistema"
+          maxLength={600}
+          rows={2}
+          aria-label="Descreva o processo que você quer automatizar"
+        />
+        <button type="submit" disabled={running || pedido.trim().length < 8}>
+          {running ? "Montando..." : "Ver funcionando"} <span>→</span>
+        </button>
+      </form>
 
-        <form className={styles.form} onSubmit={onSubmit}>
-          <textarea
-            value={pedido}
-            onChange={(event) => setPedido(event.target.value)}
-            onKeyDown={(event) => {
-              if (event.key === "Enter" && !event.shiftKey) {
-                event.preventDefault();
-                run(pedido);
-              }
-            }}
-            placeholder="Ex.: recebo pedidos por e-mail e alguém digita tudo no sistema"
-            maxLength={600}
-            rows={2}
-            aria-label="Descreva o processo que você quer automatizar"
-          />
-          <button type="submit" disabled={running || pedido.trim().length < 8}>
-            {running ? "Montando..." : "Ver funcionando"} <span>→</span>
-          </button>
-        </form>
-
-        {modelos.length > 0 && (
-          <div className={styles.models} role="radiogroup" aria-label="Modelo de IA">
-            <span>Modelo de IA:</span>
-            {modelos.map((modelo) => (
-              <button
-                key={modelo.id}
-                type="button"
-                role="radio"
-                aria-checked={escolha === modelo.id}
-                className={escolha === modelo.id ? styles.modelOn : ""}
-                onClick={() => setEscolha(modelo.id)}
-                disabled={running}
-              >
-                <strong>{modelo.nome}</strong><small>{modelo.modelo}</small>
-              </button>
-            ))}
-            {modelos.length > 1 && (
-              <button
-                type="button"
-                role="radio"
-                aria-checked={escolha === COMPARE}
-                className={`${styles.compareBtn} ${escolha === COMPARE ? styles.modelOn : ""}`}
-                onClick={() => setEscolha(COMPARE)}
-                disabled={running}
-              >
-                <strong>Comparar {Math.min(modelos.length, 3)}</strong><small>lado a lado</small>
-              </button>
-            )}
-          </div>
-        )}
-
-        <div className={styles.examples} aria-label="Exemplos">
-          {DEMO_EXAMPLES.map((example) => (
-            <button key={example} type="button" onClick={() => run(example)} disabled={running}>{example}</button>
+      {modelos.length > 0 && (
+        <div className={styles.models} role="radiogroup" aria-label="Modelo de IA">
+          <span>Modelo</span>
+          {modelos.map((modelo) => (
+            <button
+              key={modelo.id}
+              type="button"
+              role="radio"
+              aria-checked={escolha === modelo.id}
+              className={escolha === modelo.id ? styles.modelOn : ""}
+              onClick={() => setEscolha(modelo.id)}
+              disabled={running}
+            >
+              <strong>{modelo.nome}</strong><small>{modelo.modelo}</small>
+            </button>
           ))}
-        </div>
-
-        <div ref={stageRef} aria-live="polite">
-          {lanes.length > 0 && (
-            <>
-              <div className={comparing ? styles.lanes : undefined}>
-                {lanes.map((lane, index) => (
-                  <DemoView key={`${lane.modelo.id}-${index}`} lane={lane} now={now} compact={comparing} fastest={index === fastestIndex} />
-                ))}
-              </div>
-
-              {allDone && main && (
-                <footer className={`${styles.stageFooter} ${styles.footerStandalone}`}>
-                  <div>
-                    {comparing && <p className={styles.note}>Mesmo pedido, três modelos diferentes. A OCTOPUS escolhe o modelo certo para cada etapa do seu processo.</p>}
-                    {!comparing && !!main.demo?.ganhos?.length && (
-                      <ul>{main.demo.ganhos.map((gain, i) => <li key={i}>{gain}</li>)}</ul>
-                    )}
-                    {!comparing && !!main.demo?.integracoes?.length && (
-                      <p className={styles.tags}>{main.demo.integracoes.map((item, i) => <span key={i}>{item}</span>)}</p>
-                    )}
-                  </div>
-                  <div className={styles.actions}>
-                    <button type="button" className={styles.primary} onClick={wantIt}>Quero isso na minha empresa <span>→</span></button>
-                    <button type="button" className={styles.ghost} onClick={() => { setLanes([]); setPedido(""); }}>Testar outro processo</button>
-                  </div>
-                </footer>
-              )}
-            </>
+          {modelos.length > 1 && (
+            <button
+              type="button"
+              role="radio"
+              aria-checked={escolha === COMPARE}
+              className={`${styles.compareBtn} ${escolha === COMPARE ? styles.modelOn : ""}`}
+              onClick={() => setEscolha(COMPARE)}
+              disabled={running}
+            >
+              <strong>Comparar {Math.min(modelos.length, 3)}</strong><small>lado a lado</small>
+            </button>
           )}
         </div>
+      )}
+
+      <div className={styles.examples} aria-label="Exemplos">
+        {DEMO_EXAMPLES.map((example) => (
+          <button key={example} type="button" onClick={() => run(example)} disabled={running}>{example}</button>
+        ))}
       </div>
-    </section>
+
+      <div ref={stageRef} aria-live="polite">
+        {lanes.length > 0 && (
+          <>
+            <div className={comparing ? styles.lanes : undefined}>
+              {lanes.map((lane, index) => (
+                <DemoView key={`${lane.modelo.id}-${index}`} lane={lane} now={now} compact={comparing} fastest={index === fastestIndex} />
+              ))}
+            </div>
+
+            {allDone && main && (
+              <footer className={`${styles.stageFooter} ${styles.footerStandalone}`}>
+                <div>
+                  {comparing && <p className={styles.note}>Mesmo pedido, três modelos diferentes. A OCTOPUS escolhe o modelo certo para cada etapa do seu processo.</p>}
+                  {!comparing && !!main.demo?.ganhos?.length && (
+                    <ul>{main.demo.ganhos.map((gain, i) => <li key={i}>{gain}</li>)}</ul>
+                  )}
+                  {!comparing && !!main.demo?.integracoes?.length && (
+                    <p className={styles.tags}>{main.demo.integracoes.map((item, i) => <span key={i}>{item}</span>)}</p>
+                  )}
+                </div>
+                <div className={styles.actions}>
+                  <button type="button" className={styles.primary} onClick={wantIt}>Quero isso na minha empresa <span>→</span></button>
+                  <button type="button" className={styles.ghost} onClick={() => { setLanes([]); setPedido(""); }}>Testar outro processo</button>
+                </div>
+              </footer>
+            )}
+          </>
+        )}
+      </div>
+    </div>
   );
 }
