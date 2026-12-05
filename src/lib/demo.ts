@@ -20,11 +20,8 @@ export type Demo = {
 };
 
 export const DEMO_EXAMPLES = [
-  "Recebo pedidos por e-mail e digito tudo no sistema",
-  "Conferir notas fiscais contra os pedidos de compra",
-  "Responder pacientes que querem remarcar consulta",
-  "Montar o relatório semanal de vendas a partir da planilha",
-  "Analisar currículos para uma vaga de vendedor",
+  "Recebo pedidos por e-mail e digito no sistema",
+  "Conferir notas fiscais contra os pedidos",
   "Cobrar clientes com boleto atrasado"
 ] as const;
 
