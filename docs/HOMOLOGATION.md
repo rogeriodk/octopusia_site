@@ -24,4 +24,4 @@ O chat do site conversa com o Assistente Octopus (`rogeriodk/assistente-octopus`
 
 ## Demonstração ao vivo
 
-A seção `#demo` da home monta, na hora, uma simulação da automação que o visitante descrever. `/api/demo` chama a OpenAI (Responses API, saída estruturada em fluxo) com `OPENAI_API_KEY`; o modelo é `DEMO_MODEL`, ou `OPENAI_MODEL`, ou `gpt-5.6`. Limite de 8 demonstrações a cada 10 minutos por IP. Nada é gravado.
+A seção `#demo` da home monta, na hora, uma simulação da automação que o visitante descrever. O visitante escolhe o modelo de IA ou compara três lado a lado, cada um com o seu cronômetro. Aparecem só os fornecedores com chave no serviço: `OPENAI_API_KEY` (OpenAI, Responses API), `ANTHROPIC_API_KEY` (Claude, SDK oficial, com fallback automático se o modelo recusar) e `GEMINI_API_KEY` (Google, Interactions API). Todos usam saída estruturada em fluxo e esforço baixo, porque a demonstração vale pela velocidade. Os modelos se trocam por `DEMO_MODEL_OPENAI`, `DEMO_MODEL_ANTHROPIC` e `DEMO_MODEL_GOOGLE`, sem mudar código. Limite de 12 execuções a cada 10 minutos por IP (comparar conta três). Nada é gravado.

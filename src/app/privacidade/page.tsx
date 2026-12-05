@@ -39,7 +39,7 @@ export default function PrivacyPage() {
         <p>Na prospecção usamos apenas dados profissionais, e toda mensagem comercial traz uma forma simples de pedir para não receber mais contatos. Não coletamos de propósito dados sensíveis nem dados de crianças. Não envie senhas, documentos pessoais ou dados sensíveis pelo assistente.</p>
 
         <h2>4. Com quem compartilhamos</h2>
-        <p>Não vendemos dados pessoais. Compartilhamos apenas o necessário com fornecedores que nos ajudam a operar (hospedagem, e-mail, WhatsApp, agenda e videochamada do Google, usados para marcar o diagnóstico, e provedores de inteligência artificial, como a OpenAI, que processa as mensagens enviadas ao assistente e os processos descritos na demonstração ao vivo, que não guardamos), com serviços financeiros e contábeis, e com autoridades quando a lei exigir.</p>
+        <p>Não vendemos dados pessoais. Compartilhamos apenas o necessário com fornecedores que nos ajudam a operar (hospedagem, e-mail, WhatsApp, agenda e videochamada do Google, usados para marcar o diagnóstico, e provedores de inteligência artificial, como OpenAI, Anthropic e Google, que processam as mensagens enviadas ao assistente e os processos descritos na demonstração ao vivo, que não guardamos), com serviços financeiros e contábeis, e com autoridades quando a lei exigir.</p>
 
         <h2>5. Transferência internacional</h2>
         <p>Alguns fornecedores, especialmente de inteligência artificial, processam dados fora do Brasil, como nos Estados Unidos. Nesses casos usamos os mecanismos previstos na LGPD e na regulamentação da ANPD.</p>
