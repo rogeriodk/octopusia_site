@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "kind": "security",
   "environment": "homologacao",
-  "commit": "a5b204dafbfdc5df89df1f05e1e8549074426328",
-  "runId": "47471072373",
-  "createdAt": "2026-12-05T03:04:06.788Z",
+  "commit": "6b302a566af6e727c3d48e92537a75e6c494d954",
+  "runId": "47514824236",
+  "createdAt": "2026-12-05T11:31:24.126Z",
   "scanStatus": "SUCCESS",
   "blocking": false,
   "summary": {
