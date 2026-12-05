@@ -1,6 +1,7 @@
 import AIInteractive from "../components/ai-interactive";
 import { icons } from "../components/Icons";
 import LeadForm from "../components/LeadForm";
+import LiveDemo from "../components/LiveDemo";
 import { CONTACT, whatsappLink } from "../lib/contact";
 
 const solutions = [
@@ -36,11 +37,11 @@ export default function Home() {
       <section className="hero" id="inicio">
         <div className="wrap heroGrid">
           <div className="heroCopy">
-            <span className="eyebrow">INTELIGÊNCIA ARTIFICIAL PARA RESULTADOS REAIS</span>
-            <h1>IA que entende.<br />Soluções que <em>transformam.</em></h1>
-            <p className="lead">A OCTOPUS IA cria soluções inteligentes, seguras e personalizadas para otimizar processos, reduzir trabalho manual e gerar impacto real no seu negócio.</p>
+            <span className="eyebrow">AUTOMAÇÃO COM INTELIGÊNCIA ARTIFICIAL</span>
+            <h1>Coloque a IA para trabalhar na sua <em>empresa.</em></h1>
+            <p className="lead">Automação com IA conectada aos sistemas que você já usa, do primeiro processo até a operação inteira. Descreva um processo e veja a solução funcionando agora.</p>
             <div className="actions">
-              <a className="btn primary" href="#ia">Experimentar a IA <span>→</span></a>
+              <a className="btn primary" href="#demo">Ver a IA funcionando <span>→</span></a>
               <a className="btn light" href="#solucoes">Ver Soluções</a>
             </div>
             <div className="miniTrust">
@@ -52,6 +53,8 @@ export default function Home() {
           <AIInteractive />
         </div>
       </section>
+
+      <LiveDemo />
 
       <section className="section solutionsSection" id="solucoes">
         <div className="wrap">

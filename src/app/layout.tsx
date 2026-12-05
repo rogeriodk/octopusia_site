@@ -9,17 +9,18 @@ import "./mobile-polish.css";
 import "./theme.css";
 
 export const metadata: Metadata = {
-  title: "OCTOPUS IA | IA que entende. Soluções que transformam.",
+  title: "OCTOPUS IA | Coloque a IA para trabalhar na sua empresa",
   description: "Inteligência Artificial, automação e engenharia de software aplicadas a desafios reais de negócio.",
   openGraph: {
     title: "OCTOPUS IA",
-    description: "IA que entende. Soluções que transformam.",
+    description: "Coloque a IA para trabalhar na sua empresa.",
     type: "website",
     images: [{ url: "/brand/octopus-ia-logo.png", width: 800, height: 746, alt: "OCTOPUS IA" }]
   }
 };
 
 const navItems = [
+  ["Demonstração", "/#demo"],
   ["Soluções", "/#solucoes"],
   ["Projetos", "/#projetos"],
   ["Como funciona", "/#como-funciona"],

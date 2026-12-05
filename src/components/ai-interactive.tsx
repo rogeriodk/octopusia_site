@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { QUICK_PROMPTS } from "../lib/octopus-knowledge";
+import { CHAT_EVENT } from "./LiveDemo";
 import { icons } from "./Icons";
 
 type Message = { role: "user" | "assistant"; content: string };
@@ -63,6 +64,17 @@ export default function AIInteractive() {
     });
     return () => cancelAnimationFrame(frame);
   }, [messages, busy]);
+
+  const sendRef = useRef<(value: string) => void>(() => undefined);
+  useEffect(() => {
+    // A demonstração ao vivo pede para continuar a conversa aqui ("Quero isso na minha empresa").
+    const onDemo = (event: Event) => {
+      const text = (event as CustomEvent<string>).detail;
+      if (typeof text === "string") sendRef.current(text);
+    };
+    window.addEventListener(CHAT_EVENT, onDemo);
+    return () => window.removeEventListener(CHAT_EVENT, onDemo);
+  }, []);
 
   async function sendMessage(value: string) {
     const message = value.trim();
@@ -126,6 +138,10 @@ export default function AIInteractive() {
       setBusy(false);
     }
   }
+
+  useEffect(() => {
+    sendRef.current = (value: string) => void sendMessage(value);
+  });
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

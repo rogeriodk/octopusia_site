@@ -8,7 +8,7 @@ if(!baseUrl) throw new Error("HOMOLOG_BASE_URL não configurada.");
 
 const started=Date.now();
 const scenarios=[
-  {name:"hero",contains:["IA que entende","Soluções que"]},
+  {name:"hero",contains:["Coloque a IA para trabalhar","DEMONSTRAÇÃO AO VIVO"]},
   {name:"solutions",contains:["IA Jurídica","Documentos & Engenharia"]},
   {
     name:"interactive-area",

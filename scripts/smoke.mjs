@@ -25,7 +25,7 @@ await run("health","/health",(response,body)=>{
   return payload.ok&&payload.service==="octopus-ia-site"&&(!expectedSha||payload.commit===expectedSha);
 });
 
-await run("home","/",(response,body)=>response.ok&&body.includes("IA que entende")&&body.includes("OCTOPUS IA"));
+await run("home","/",(response,body)=>response.ok&&body.includes("Coloque a IA para trabalhar")&&body.includes("OCTOPUS IA"));
 
 await run("ai-readiness","/api/ai",(response,body)=>{
   if(!response.ok) return false;
