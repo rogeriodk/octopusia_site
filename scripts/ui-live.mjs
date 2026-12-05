@@ -33,6 +33,8 @@ try {
 
     try {
       await page.goto(baseUrl, { waitUntil: "networkidle", timeout: 30000 });
+      // O chat fica escondido até a pessoa chamar: abre pelo botão flutuante.
+      await page.locator('[data-testid="chat-launcher"]').click({ timeout: 10000 });
       await page.locator('[data-testid="ai-interactive"]').waitFor({ state: "visible", timeout: 10000 });
       await page.locator(".onlineBadge.isOnline").waitFor({ state: "visible", timeout: 10000 });
 

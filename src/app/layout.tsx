@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BrandLogo } from "@/components/BrandLogo";
+import ChatButton from "@/components/ChatButton";
+import ChatWidget from "@/components/ChatWidget";
 import ThemeToggle from "@/components/ThemeToggle";
 import { CONTACT, whatsappLink } from "@/lib/contact";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import "./globals.css";
-import "./mobile-polish.css";
-import "./theme.css";
 
 export const metadata: Metadata = {
   title: "OCTOPUS IA | Coloque a IA para trabalhar na sua empresa",
@@ -21,10 +21,9 @@ export const metadata: Metadata = {
 
 const navItems = [
   ["Demonstração", "/#demo"],
-  ["Soluções", "/#solucoes"],
-  ["Projetos", "/#projetos"],
   ["Como funciona", "/#como-funciona"],
-  ["Contato", "/#contato"]
+  ["Soluções", "/#solucoes"],
+  ["Projetos", "/#projetos"]
 ] as const;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -46,16 +45,15 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             </nav>
 
             <div className="headerActions">
-              <Link className="headerCta" href="/#ia">Experimentar IA</Link>
+              <ThemeToggle />
+              <ChatButton className="headerCta">Falar com a Octopus</ChatButton>
             </div>
-
-            <ThemeToggle />
 
             <details className="mobileNav">
               <summary aria-label="Abrir menu"><span /><span /><span /></summary>
               <div>
                 {navItems.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
-                <Link className="mobileCta" href="/#ia">Experimentar IA</Link>
+                <ChatButton className="mobileCta">Falar com a Octopus</ChatButton>
               </div>
             </details>
           </div>
@@ -69,12 +67,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               <BrandLogo compact />
               <p>Inteligência Artificial que conecta tecnologia, processos, conhecimento e resultados.</p>
             </div>
-            <div><strong>Navegação</strong><Link href="/#solucoes">Soluções</Link><Link href="/#projetos">Projetos</Link><Link href="/#como-funciona">Como funciona</Link><Link href="/#ia">IA ao vivo</Link></div>
+            <div><strong>Navegação</strong><Link href="/#demo">Demonstração</Link><Link href="/#como-funciona">Como funciona</Link><Link href="/#solucoes">Soluções</Link><Link href="/#projetos">Projetos</Link></div>
             <div>
               <strong>Contato</strong>
               <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
               {whatsapp && <a href={whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>}
-              <Link href="/#contato">Formulário de contato</Link>
+              <ChatButton className="footerLinkButton">Conversar com a IA</ChatButton>
             </div>
             <div>
               <strong>Empresa</strong>
@@ -86,6 +84,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           </div>
           <div className="wrap footerBottom"><span>© 2026 OCTOPUS IA. Todos os direitos reservados.</span><span>{CONTACT.site}</span></div>
         </footer>
+
+        <ChatWidget />
       </body>
     </html>
   );

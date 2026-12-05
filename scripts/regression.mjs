@@ -8,12 +8,12 @@ if(!baseUrl) throw new Error("HOMOLOG_BASE_URL não configurada.");
 
 const started=Date.now();
 const scenarios=[
-  {name:"hero",contains:["Coloque a IA para trabalhar","DEMONSTRAÇÃO AO VIVO"]},
-  {name:"solutions",contains:["IA Jurídica","Documentos & Engenharia"]},
+  {name:"hero",contains:["Coloque a IA para trabalhar","DEMONSTRAÇÃO AO VIVO"],testIds:["live-demo"]},
+  {name:"sections",contains:["COMO FUNCIONA","ONDE A IA ENTRA","IA Jurídica"]},
   {
-    name:"interactive-area",
-    contains:["Área de IA Interativa"],
-    testIds:["ai-interactive","ai-quick-prompts","ai-input-form"]
+    name:"chat-widget",
+    contains:["Fale com a Octopus"],
+    testIds:["chat-launcher","ai-interactive","ai-quick-prompts","ai-input-form"]
   }
 ];
 const cases=[];
