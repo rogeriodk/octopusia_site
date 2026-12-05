@@ -21,3 +21,7 @@ No EasyPanel, crie um volume montado em `/app/data` e defina `LEADS_DIR=/app/dat
 ## Chat do site (Assistente Octopus)
 
 O chat do site conversa com o Assistente Octopus (`rogeriodk/assistente-octopus`, Web Chat do Núcleo Octopus). `/api/ai` repassa cada mensagem para `ASSISTENTE_URL` (padrão `https://assistente.octopusia.org`) e espera a resposta. O histórico, a base de conhecimento, a coleta do contato e a marcação do diagnóstico ficam no assistente; as conversas e os diagnósticos aparecem no console dele (`/console/octopus`, aba Casos). O site não precisa mais de `OPENAI_API_KEY` nem de `CHAT_LOG_DIR`.
+
+## Demonstração ao vivo
+
+A seção `#demo` da home monta, na hora, uma simulação da automação que o visitante descrever. `/api/demo` chama a OpenAI (Responses API, saída estruturada em fluxo) com `OPENAI_API_KEY`; o modelo é `DEMO_MODEL`, ou `OPENAI_MODEL`, ou `gpt-5.6`. Limite de 8 demonstrações a cada 10 minutos por IP. Nada é gravado.
