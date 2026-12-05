@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "kind": "ai-live",
+  "environment": "homologacao",
+  "commit": "a490500a458662dbb70db60580b768d38e9ab534",
+  "baseUrl": "https://homolog.octopusia.org",
+  "startedAt": "2026-12-05T01:37:57.080Z",
+  "finishedAt": "2026-12-05T01:38:05.288Z",
+  "durationMs": 8208,
+  "summary": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "warned": 0
+  },
+  "cases": [
+    {
+      "name": "assistente-live-conversation",
+      "status": "PASS",
+      "configured": true,
+      "model": "assistente-octopus",
+      "httpStatus": 200,
+      "errorCode": null,
+      "upstreamStatus": null,
+      "upstreamCode": null,
+      "upstreamType": null,
+      "responsePreview": "A Octopus IA automatiza processos de informação com agentes de IA conectados aos sistemas que a empresa já usa, como atendimento ao cliente no WhatsApp, localiz",
+      "error": null
+    }
+  ]
+}
