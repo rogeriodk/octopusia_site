@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "kind": "ai-live",
   "environment": "homologacao",
-  "commit": "a490500a458662dbb70db60580b768d38e9ab534",
+  "commit": "e01cdfaa22c037a660edc392e9450a7da7c407ba",
   "baseUrl": "https://homolog.octopusia.org",
-  "startedAt": "2026-12-05T01:37:57.080Z",
-  "finishedAt": "2026-12-05T01:38:05.288Z",
-  "durationMs": 8208,
+  "startedAt": "2026-12-05T02:49:04.788Z",
+  "finishedAt": "2026-12-05T02:49:12.377Z",
+  "durationMs": 7589,
   "summary": {
     "total": 1,
     "passed": 1,
@@ -24,7 +24,7 @@
       "upstreamStatus": null,
       "upstreamCode": null,
       "upstreamType": null,
-      "responsePreview": "A Octopus IA automatiza processos de informação com agentes de IA conectados aos sistemas que a empresa já usa, como atendimento ao cliente no WhatsApp, localiz",
+      "responsePreview": "A Octopus IA automatiza processos de informação com agentes de IA conectados aos sistemas que a empresa já usa, como atender clientes no WhatsApp, rastrear pedi",
       "error": null
     }
   ]
