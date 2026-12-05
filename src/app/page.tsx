@@ -42,7 +42,7 @@ export default function Home() {
         <div className="wrap heroInner">
           <span className="eyebrow"><i className="liveDot" /> DEMONSTRAÇÃO AO VIVO</span>
           <h1>Coloque a IA para trabalhar na sua empresa.</h1>
-          <p className="lead">Descreva um processo da sua empresa. Em segundos, a IA monta a solução funcionando, com dados de exemplo.</p>
+          <p className="lead">Descreva um processo e veja a IA resolvendo, em segundos.</p>
           <LiveDemo />
         </div>
       </section>

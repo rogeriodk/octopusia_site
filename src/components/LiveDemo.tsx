@@ -213,46 +213,28 @@ export default function LiveDemo() {
               run(pedido);
             }
           }}
-          placeholder="Ex.: recebo pedidos por e-mail e alguém digita tudo no sistema"
+          placeholder="Ex.: recebo pedidos por e-mail e digito no sistema"
           maxLength={600}
           rows={2}
           aria-label="Descreva o processo que você quer automatizar"
         />
-        <button type="submit" disabled={running || pedido.trim().length < 8}>
-          {running ? "Montando..." : "Ver funcionando"} <span>→</span>
-        </button>
-      </form>
-
-      {modelos.length > 0 && (
-        <div className={styles.models} role="radiogroup" aria-label="Modelo de IA">
-          <span>Modelo</span>
-          {modelos.map((modelo) => (
-            <button
-              key={modelo.id}
-              type="button"
-              role="radio"
-              aria-checked={escolha === modelo.id}
-              className={escolha === modelo.id ? styles.modelOn : ""}
-              onClick={() => setEscolha(modelo.id)}
-              disabled={running}
-            >
-              <strong>{modelo.nome}</strong><small>{modelo.modelo}</small>
-            </button>
-          ))}
-          {modelos.length > 1 && (
-            <button
-              type="button"
-              role="radio"
-              aria-checked={escolha === COMPARE}
-              className={`${styles.compareBtn} ${escolha === COMPARE ? styles.modelOn : ""}`}
-              onClick={() => setEscolha(COMPARE)}
-              disabled={running}
-            >
-              <strong>Comparar {Math.min(modelos.length, 3)}</strong><small>lado a lado</small>
-            </button>
+        <div className={styles.formActions}>
+          {modelos.length > 0 && (
+            <label className={styles.modelSelect}>
+              <span className={styles.srOnly}>Modelo de IA</span>
+              <select value={escolha} onChange={(event) => setEscolha(event.target.value)} disabled={running} data-testid="model-select">
+                {modelos.map((modelo) => (
+                  <option key={modelo.id} value={modelo.id}>{modelo.nome} · {modelo.modelo}</option>
+                ))}
+                {modelos.length > 1 && <option value={COMPARE}>Comparar {Math.min(modelos.length, 3)} lado a lado</option>}
+              </select>
+            </label>
           )}
+          <button type="submit" disabled={running || pedido.trim().length < 8}>
+            {running ? "Montando..." : "Ver funcionando"} <span>→</span>
+          </button>
         </div>
-      )}
+      </form>
 
       <div className={styles.examples} aria-label="Exemplos">
         {DEMO_EXAMPLES.map((example) => (
