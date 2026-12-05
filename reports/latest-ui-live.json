@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "kind": "ui-live",
   "environment": "homologacao",
-  "commit": "a5b204dafbfdc5df89df1f05e1e8549074426328",
+  "commit": "6b302a566af6e727c3d48e92537a75e6c494d954",
   "baseUrl": "https://homolog.octopusia.org",
-  "startedAt": "2026-12-05T03:06:54.290Z",
-  "finishedAt": "2026-12-05T03:07:10.182Z",
-  "durationMs": 15892,
+  "startedAt": "2026-12-05T11:34:14.849Z",
+  "finishedAt": "2026-12-05T11:34:32.767Z",
+  "durationMs": 17918,
   "summary": {
     "total": 2,
     "passed": 2,
@@ -18,8 +18,8 @@
       "name": "ai-chat-desktop",
       "viewport": "1440x900",
       "status": "PASS",
-      "durationMs": 8051,
-      "answerPreview": "A Octopus IA automatiza processos de informação com agentes de IA conectados aos sistemas que a empresa já usa, como atendimento ao cliente, pedidos, documentos e dados financeiros",
+      "durationMs": 7970,
+      "answerPreview": "A Octopus IA automatiza processos de informação com agentes de IA, conectados aos sistemas que a empresa já usa, para atender clientes, gerenciar pedidos, ler documentos e dados, e",
       "consoleErrors": [],
       "error": null
     },
@@ -27,8 +27,8 @@
       "name": "ai-chat-mobile",
       "viewport": "390x844",
       "status": "PASS",
-      "durationMs": 7660,
-      "answerPreview": "A Octopus IA automatiza processos de informação com agentes de IA integrados aos sistemas que a empresa já usa, como atendimento no WhatsApp, gestão de pedidos e leitura de documen",
+      "durationMs": 9727,
+      "answerPreview": "A Octopus IA automatiza processos de informação com agentes de IA integrados aos sistemas que a empresa já usa, como atendimento a clientes no WhatsApp, gestão de pedidos e leitura",
       "consoleErrors": [],
       "error": null
     }
