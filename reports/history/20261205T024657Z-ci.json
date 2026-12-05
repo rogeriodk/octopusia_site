@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "kind": "ci",
+  "environment": "homologacao",
+  "commit": "e01cdfaa22c037a660edc392e9450a7da7c407ba",
+  "runId": "47469358749",
+  "applicationVersion": "0.1.0",
+  "createdAt": "2026-12-05T02:46:43.633Z",
+  "summary": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0,
+    "warned": 0
+  },
+  "cases": [
+    {
+      "name": "install",
+      "status": "SUCCESS"
+    },
+    {
+      "name": "typecheck",
+      "status": "SUCCESS"
+    },
+    {
+      "name": "lint",
+      "status": "SUCCESS"
+    },
+    {
+      "name": "unit",
+      "status": "SUCCESS"
+    },
+    {
+      "name": "build",
+      "status": "SUCCESS"
+    },
+    {
+      "name": "security",
+      "status": "SUCCESS"
+    },
+    {
+      "name": "docker",
+      "status": "SUCCESS"
+    }
+  ]
+}
