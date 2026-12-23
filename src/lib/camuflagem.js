@@ -1,38 +1,37 @@
-// Camuflagem: o site muda de cor bem devagar, como um polvo. Sempre começa em vermelho, a cor da marca.
-// Matiz, croma e luz em OKLCH. A ordem segue o círculo de cores, para nenhuma passagem ficar acinzentada.
+// Camuflagem: o site muda de cor como um polvo. Sempre começa em vermelho, a cor da marca.
+// Matiz, croma e luz em OKLCH. A ordem segue o círculo de cores, para nenhuma passagem ficar
+// acinzentada, e do vermelho vai ao roxo porque a primeira troca precisa ser notada.
 export const CORES = [
   { nome: "vermelho", h: 25.6, c: 0.205, l: 0.556 },
-  { nome: "laranja", h: 48, c: 0.16, l: 0.565 },
-  { nome: "ambar", h: 80, c: 0.115, l: 0.55 },
-  { nome: "verde", h: 155, c: 0.12, l: 0.52 },
+  { nome: "roxo", h: 295, c: 0.21, l: 0.53 },
   { nome: "azul", h: 255, c: 0.17, l: 0.53 },
-  { nome: "roxo", h: 295, c: 0.21, l: 0.53 }
+  { nome: "verde", h: 155, c: 0.12, l: 0.52 },
+  { nome: "ambar", h: 80, c: 0.115, l: 0.55 },
+  { nome: "laranja", h: 48, c: 0.16, l: 0.565 }
 ];
 
-/** Segundos parado no vermelho inicial, de cada passagem e de descanso em cada cor nova. */
-export const INICIO_S = 20;
-export const TROCA_S = 40;
-export const PAUSA_S = 10;
-export const VOLTA_S = CORES.length * (TROCA_S + PAUSA_S);
+/** Tempo parado em cada cor e duração da troca: o polvo fica quieto e, de repente, muda. */
+export const PARADO_MS = 12000;
+export const TROCA_MS = 3000;
 
-/** @param {number} t segundos desde que a pessoa chegou */
-export function estado(t) {
-  if (t < INICIO_S) return { de: 0, para: 0, k: 0 };
-  const etapa = TROCA_S + PAUSA_S;
-  const u = t - INICIO_S;
-  const n = Math.floor(u / etapa);
-  const p = Math.min(1, (u % etapa) / TROCA_S);
-  return { de: n % CORES.length, para: (n + 1) % CORES.length, k: p * p * (3 - 2 * p) };
+/**
+ * Curva da troca: começa e termina suave.
+ * @param {number} ms tempo desde o começo da troca
+ */
+export function andamento(ms) {
+  const p = Math.min(1, Math.max(0, ms / TROCA_MS));
+  return p * p * (3 - 2 * p);
 }
 
 /**
  * Opacidade de cada polvo colorido sobre o vermelho, que fica por baixo.
- * @param {number} t
+ * @param {number} de cor atual
+ * @param {number} k quanto já passou para a próxima, de 0 a 1
  */
-export function opacidades(t) {
-  const { de, para, k } = estado(t);
+export function opacidades(de, k) {
+  const para = (de + 1) % CORES.length;
   return CORES.map((_, n) => {
-    if (n === 0) return de === 0 || para === 0 ? 1 : 0;
+    if (n === 0) return de === 0 || (para === 0 && k > 0) ? 1 : 0;
     if (n === para) return k;
     // A cor antiga segue inteira por baixo da nova; só na volta ao vermelho é ela que some.
     if (n === de) return para === 0 ? 1 - k : 1;
@@ -41,21 +40,22 @@ export function opacidades(t) {
 }
 
 /**
- * Variáveis de cor do site no segundo t.
- * @param {number} t
+ * Variáveis de cor do site no meio da troca da cor `de` para a próxima.
+ * @param {number} de
+ * @param {number} k
  * @param {boolean} escuro
  * @returns {Record<string, string>}
  */
-export function paleta(t, escuro) {
-  const { de, para, k } = estado(t);
+export function paleta(de, k, escuro) {
+  const para = (de + 1) % CORES.length;
   const a = CORES[de];
   const b = CORES[para];
   const entre = (/** @type {number} */ x, /** @type {number} */ y) => x + (y - x) * k;
-  const h = entre(a.h, b.h < a.h ? b.h + 360 : b.h);
+  const h = entre(a.h, b.h > a.h ? b.h - 360 : b.h);
   const c = entre(a.c, b.c);
   const l = entre(a.l, b.l);
-  const fundo = Math.min(1, t / 50); // o fundo ganha cor aos poucos
-  const cor = (/** @type {number} */ L, /** @type {number} */ C, matiz = h) => `oklch(${L.toFixed(4)} ${C.toFixed(4)} ${(matiz % 360).toFixed(2)})`;
+  const fundo = entre(de === 0 ? 0 : 1, para === 0 ? 0 : 1); // no vermelho da marca o fundo fica neutro
+  const cor = (/** @type {number} */ L, /** @type {number} */ C, matiz = h) => `oklch(${L.toFixed(4)} ${C.toFixed(4)} ${((matiz + 360) % 360).toFixed(2)})`;
   if (escuro) {
     return {
       "--accent": cor(l + 0.18, c * 0.77),
