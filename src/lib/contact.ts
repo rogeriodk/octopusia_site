@@ -4,8 +4,8 @@ export const CONTACT = {
   email: "contato@octopusia.org",
   privacyEmail: "privacidade@octopusia.org",
   whatsappNumber: "5531988511383",
-  legalName: "OCTOPUS IA SISTEMAS LTDA",
-  cnpj: "",
+  legalName: "DOMINIA TECNOLOGIA E CONSULTORIA EM TI LTDA",
+  cnpj: "70.719.412/0001-61",
   city: "Belo Horizonte · MG",
   site: "octopusia.org"
 } as const;
