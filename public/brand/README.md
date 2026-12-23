@@ -2,4 +2,5 @@ Brand assets used by the OCTOPUS IA website, generated from the official OCTOPUS
 
 - `octopus-ia-icone-160.png`: header and footer mark
 - `octopus-ia-icone.png`: 512 px icon for social and avatars
-- `octopus-ia-logo.png`: full logo with wordmark, used as Open Graph image
+- `octopus-ia-logo.png`: full logo with wordmark
+- `octopus-ia-compartilhamento.png`: 1200x630 image shown when the site link is shared (Open Graph)
