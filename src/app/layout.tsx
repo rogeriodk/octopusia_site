@@ -11,6 +11,8 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "OCTOPUS IA | Coloque a IA para trabalhar na sua empresa",
   description: "Inteligência Artificial, automação e engenharia de software aplicadas a desafios reais de negócio.",
+  // O Safari do iPad transforma e-mails e números dos dados fictícios em links.
+  formatDetection: { email: false, telephone: false, address: false, date: false },
   openGraph: {
     title: "OCTOPUS IA",
     description: "Coloque a IA para trabalhar na sua empresa.",
