@@ -9,6 +9,8 @@ import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  // Sem isto, a imagem de compartilhamento sai com endereço localhost.
+  metadataBase: new URL("https://octopusia.org"),
   title: "OCTOPUS IA | Coloque a IA para trabalhar na sua empresa",
   description: "Inteligência Artificial, automação e engenharia de software aplicadas a desafios reais de negócio.",
   // O Safari do iPad transforma e-mails e números dos dados fictícios em links.
@@ -17,7 +19,7 @@ export const metadata: Metadata = {
     title: "OCTOPUS IA",
     description: "Coloque a IA para trabalhar na sua empresa.",
     type: "website",
-    images: [{ url: "/brand/octopus-ia-logo.png", width: 800, height: 746, alt: "OCTOPUS IA" }]
+    images: [{ url: "/brand/octopus-ia-compartilhamento.png", width: 1200, height: 630, alt: "OCTOPUS IA" }]
   }
 };
 

@@ -2,7 +2,7 @@
 :root{
   --bg:#fafaf8;--surface:#fff;--surface-2:#f3f3f0;--line:#e6e5e0;--line-strong:#d6d5cf;
   --text:#111114;--muted:#5c5c66;--faint:#8b8b94;
-  --accent:#6c5ce7;--accent-2:#ff7a85;--accent-soft:#efedfd;--accent-text:#5546d6;
+  --accent:#d3202f;--accent-2:#ff7a5c;--accent-soft:#fdeceb;--accent-text:#b81d2b;
   --btn:#111114;--btn-text:#fff;--btn-hover:#2a2a30;
   --ok:#1f8a52;--ok-soft:#e7f6ee;
   --shadow:0 1px 2px rgba(17,17,20,.04),0 12px 40px rgba(17,17,20,.07);
@@ -13,7 +13,7 @@
 html[data-theme="dark"]{
   --bg:#09090b;--surface:#121215;--surface-2:#18181c;--line:#25252b;--line-strong:#34343c;
   --text:#f4f4f5;--muted:#a1a1aa;--faint:#71717a;
-  --accent:#9d90ff;--accent-2:#ff8f99;--accent-soft:#1d1a36;--accent-text:#b8aeff;
+  --accent:#ff7a70;--accent-2:#ffa07a;--accent-soft:#341516;--accent-text:#ffaaa2;
   --btn:#f4f4f5;--btn-text:#09090b;--btn-hover:#d9d9de;
   --ok:#6ee0a0;--ok-soft:#12291d;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 40px rgba(0,0,0,.35);
