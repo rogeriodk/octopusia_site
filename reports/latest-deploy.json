@@ -2,20 +2,20 @@
   "schemaVersion": 1,
   "kind": "deploy",
   "environment": "homologacao",
-  "commit": "6b302a566af6e727c3d48e92537a75e6c494d954",
-  "runId": "47514824236",
+  "commit": "7792039c4ca6a8a2510bc3d77c02ccc2e83ebd3d",
+  "runId": "51324334371",
   "baseUrl": "https://homolog.octopusia.org",
   "configuration": {
     "homologBaseUrlPresent": true,
     "easypanelDeployUrlPresent": null
   },
-  "createdAt": "2026-12-05T11:34:34.082Z",
-  "diagnosis": "OK",
+  "createdAt": "2026-12-23T11:55:04.865Z",
+  "diagnosis": "REVISION_MISMATCH",
   "summary": {
     "total": 8,
-    "passed": 8,
-    "failed": 0,
-    "warned": 0
+    "passed": 2,
+    "failed": 1,
+    "warned": 5
   },
   "cases": [
     {
@@ -28,31 +28,31 @@
     },
     {
       "name": "health",
-      "status": "SUCCESS"
+      "status": "FAILURE"
     },
     {
       "name": "smoke",
-      "status": "SUCCESS"
+      "status": "SKIPPED"
     },
     {
       "name": "ai-live",
-      "status": "SUCCESS"
+      "status": "SKIPPED"
     },
     {
       "name": "ui-setup",
-      "status": "SUCCESS"
+      "status": "SKIPPED"
     },
     {
       "name": "ui-live",
-      "status": "SUCCESS"
+      "status": "SKIPPED"
     },
     {
       "name": "regression",
-      "status": "SUCCESS"
+      "status": "SKIPPED"
     }
   ],
   "healthObservation": {
-    "attempts": 6,
+    "attempts": 36,
     "httpCode": "200",
     "reachable": true,
     "ok": true,
