@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "kind": "ui-live",
+  "environment": "homologacao",
+  "commit": "22dd95536c53a458ad0490fbc903b640e45db1a8",
+  "baseUrl": "https://homolog.octopusia.org",
+  "startedAt": "2026-12-23T18:17:29.023Z",
+  "finishedAt": "2026-12-23T18:17:44.233Z",
+  "durationMs": 15210,
+  "summary": {
+    "total": 2,
+    "passed": 2,
+    "failed": 0,
+    "warned": 0
+  },
+  "cases": [
+    {
+      "name": "ai-chat-desktop",
+      "viewport": "1440x900",
+      "status": "PASS",
+      "durationMs": 7674,
+      "answerPreview": "A Octopus IA automatiza processos de informação com agentes de IA integrados aos sistemas da empresa, atendendo clientes, gerenciando pedidos, documentos e dados financeiros, tudo ",
+      "consoleErrors": [],
+      "error": null
+    },
+    {
+      "name": "ai-chat-mobile",
+      "viewport": "390x844",
+      "status": "PASS",
+      "durationMs": 7461,
+      "answerPreview": "A Octopus IA automatiza processos de informação com agentes de IA integrados aos sistemas da empresa, como atendimento no WhatsApp, gestão de pedidos e análise de documentos, tudo ",
+      "consoleErrors": [],
+      "error": null
+    }
+  ],
+  "failureArtifacts": []
+}
