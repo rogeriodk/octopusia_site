@@ -42,11 +42,11 @@ p{margin:0}
 .polvo img{display:block;width:100%;height:100%;object-fit:contain}
 .polvoBase{opacity:var(--polvo-0,1)}
 .polvoTom{position:absolute;inset:0;background:center/contain no-repeat;opacity:0}
-.camuflando .polvoTom1{background-image:url(/brand/polvo/laranja.webp);opacity:var(--polvo-1,0)}
-.camuflando .polvoTom2{background-image:url(/brand/polvo/ambar.webp);opacity:var(--polvo-2,0)}
+.camuflando .polvoTom1{background-image:url(/brand/polvo/roxo.webp);opacity:var(--polvo-1,0)}
+.camuflando .polvoTom2{background-image:url(/brand/polvo/azul.webp);opacity:var(--polvo-2,0)}
 .camuflando .polvoTom3{background-image:url(/brand/polvo/verde.webp);opacity:var(--polvo-3,0)}
-.camuflando .polvoTom4{background-image:url(/brand/polvo/azul.webp);opacity:var(--polvo-4,0)}
-.camuflando .polvoTom5{background-image:url(/brand/polvo/roxo.webp);opacity:var(--polvo-5,0)}
+.camuflando .polvoTom4{background-image:url(/brand/polvo/ambar.webp);opacity:var(--polvo-4,0)}
+.camuflando .polvoTom5{background-image:url(/brand/polvo/laranja.webp);opacity:var(--polvo-5,0)}
 .brandWord{font-size:18px;font-weight:700;letter-spacing:-.02em;color:var(--text)}
 .brandWord b{font-weight:700;color:var(--accent)}
 .desktopNav{display:flex;gap:28px;font-size:15px;color:var(--muted)}
