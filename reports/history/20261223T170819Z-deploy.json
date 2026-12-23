@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "kind": "deploy",
+  "environment": "homologacao",
+  "commit": "f348fb1553fc1fac328d79680ad37f39ae0bcb51",
+  "runId": "51389491239",
+  "baseUrl": "https://homolog.octopusia.org",
+  "configuration": {
+    "homologBaseUrlPresent": true,
+    "easypanelDeployUrlPresent": null
+  },
+  "createdAt": "2026-12-23T17:08:18.477Z",
+  "diagnosis": "OK",
+  "summary": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0,
+    "warned": 0
+  },
+  "cases": [
+    {
+      "name": "config",
+      "status": "SUCCESS"
+    },
+    {
+      "name": "trigger",
+      "status": "SUCCESS"
+    },
+    {
+      "name": "health",
+      "status": "SUCCESS"
+    },
+    {
+      "name": "smoke",
+      "status": "SUCCESS"
+    },
+    {
+      "name": "ai-live",
+      "status": "SUCCESS"
+    },
+    {
+      "name": "ui-setup",
+      "status": "SUCCESS"
+    },
+    {
+      "name": "ui-live",
+      "status": "SUCCESS"
+    },
+    {
+      "name": "regression",
+      "status": "SUCCESS"
+    }
+  ],
+  "healthObservation": {
+    "attempts": 5,
+    "httpCode": "200",
+    "reachable": true,
+    "ok": true,
+    "service": "octopus-ia-site",
+    "commit": "f348fb1553fc1fac328d79680ad37f39ae0bcb51"
+  }
+}

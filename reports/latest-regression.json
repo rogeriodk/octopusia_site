@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "kind": "regression",
   "environment": "homologacao",
-  "commit": "4890a7bb2dcdd30d387043a55c832a0adc148042",
-  "startedAt": "2026-12-23T16:54:35.251Z",
-  "finishedAt": "2026-12-23T16:54:36.026Z",
-  "durationMs": 775,
+  "commit": "f348fb1553fc1fac328d79680ad37f39ae0bcb51",
+  "startedAt": "2026-12-23T17:08:17.604Z",
+  "finishedAt": "2026-12-23T17:08:18.285Z",
+  "durationMs": 682,
   "summary": {
     "total": 3,
     "passed": 3,
@@ -16,21 +16,21 @@
     {
       "name": "hero",
       "path": "/",
-      "durationMs": 498,
+      "durationMs": 430,
       "status": "PASS",
       "warnings": []
     },
     {
       "name": "sections",
       "path": "/",
-      "durationMs": 146,
+      "durationMs": 126,
       "status": "PASS",
       "warnings": []
     },
     {
       "name": "chat-widget",
       "path": "/",
-      "durationMs": 130,
+      "durationMs": 125,
       "status": "PASS",
       "warnings": []
     }
