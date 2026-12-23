@@ -4,6 +4,7 @@ import { BrandLogo } from "@/components/BrandLogo";
 import ChatButton from "@/components/ChatButton";
 import ChatWidget from "@/components/ChatWidget";
 import ThemeToggle from "@/components/ThemeToggle";
+import VisitCounter from "@/components/VisitCounter";
 import { CONTACT, whatsappLink } from "@/lib/contact";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import "./globals.css";
@@ -90,6 +91,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </footer>
 
         <ChatWidget />
+        <VisitCounter />
       </body>
     </html>
   );

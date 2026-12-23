@@ -25,3 +25,7 @@ O chat do site conversa com o Assistente Octopus (`rogeriodk/assistente-octopus`
 ## Demonstração ao vivo
 
 A seção `#demo` da home monta, na hora, uma simulação da automação que o visitante descrever. O visitante escolhe o modelo de IA ou compara três lado a lado, cada um com o seu cronômetro. Aparecem só os fornecedores com chave no serviço: `OPENAI_API_KEY` (OpenAI, Responses API), `ANTHROPIC_API_KEY` (Claude, SDK oficial, com fallback automático se o modelo recusar) e `GEMINI_API_KEY` (Google, Interactions API). Todos usam saída estruturada em fluxo e esforço baixo, porque a demonstração vale pela velocidade. Os modelos se trocam por `DEMO_MODEL_OPENAI`, `DEMO_MODEL_ANTHROPIC` e `DEMO_MODEL_GOOGLE`, sem mudar código. Limite de 12 execuções a cada 10 minutos por IP (comparar conta três). Nada é gravado.
+
+## Contagem de visitas
+
+`VisitCounter` avisa `/api/visita` uma vez por entrada no site (recarregar, voltar, robôs e testes automáticos não contam). A rota repassa ao agente comercial (`VISITAS_URL`) só a página e o tipo de origem; o IP, o navegador e o endereço completo de origem não são repassados nem gravados. Não usa cookies. Os totais saem no resumo diário das 8h. `VISITAS_URL` vazia desliga.
