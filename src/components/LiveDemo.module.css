@@ -30,18 +30,20 @@
 .timer{flex:0 0 auto;font-variant-numeric:tabular-nums;font-size:14px;font-weight:600;color:var(--accent-text);background:var(--accent-soft);border-radius:999px;padding:7px 14px}
 .timerDone{color:var(--ok);background:var(--ok-soft)}
 
-.grid{display:grid;grid-template-columns:1fr 1.1fr 1.2fr}
+/* Resultado em linha própria: em três colunas a tabela não cabe na largura do console. */
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
 .card{padding:22px 24px;border-right:1px solid var(--line);min-width:0}
-.card:last-child{border-right:0}
+.card:nth-child(2){border-right:0}
+.card:last-child{grid-column:1/-1;border-right:0;border-top:1px solid var(--line)}
 .card h3{display:flex;align-items:center;gap:9px;margin:0 0 16px;font-size:14px;font-weight:600;letter-spacing:0;color:var(--muted)}
 .card h3 span{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:var(--surface-2);color:var(--text);font-size:12px}
 .resultCard{background:color-mix(in srgb,var(--accent-soft) 45%,var(--surface))}
 
 .input small,.result small{display:block;font-size:13px;font-weight:600;color:var(--faint);margin-bottom:8px}
-.input p{white-space:pre-wrap;font-size:13.5px;line-height:1.55;color:var(--text);background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.input p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12.5px;line-height:1.55;color:var(--text);background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.steps li{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:start;animation:enter .35s ease both}
+.steps li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:start;animation:enter .35s ease both}
 .steps li i{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;font-style:normal;font-size:11px;font-weight:800}
 .steps li strong{display:block;font-size:14.5px;font-weight:600;color:var(--text)}
 .steps li p{margin-top:3px;font-size:13.5px;line-height:1.45;color:var(--muted)}
@@ -53,8 +55,8 @@
 .tableWrap table{width:100%;border-collapse:collapse;font-size:13px}
 .tableWrap th{text-align:left;background:var(--surface-2);color:var(--text);font-weight:600;padding:9px 10px;white-space:nowrap}
 .tableWrap td{padding:9px 10px;border-top:1px solid var(--line);color:var(--muted);vertical-align:top}
-.bubble{white-space:pre-wrap;font-size:14px;line-height:1.55;color:#123524;background:#d9f7e4;border-radius:16px 16px 16px 4px;padding:12px 14px}
-.doc{white-space:pre-wrap;font-size:14px;line-height:1.6;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.bubble{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.55;color:#123524;background:#d9f7e4;border-radius:16px 16px 16px 4px;padding:12px 14px}
+.doc{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.6;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
 .result{animation:enter .4s ease both}
 
 .skeleton{height:120px;border-radius:12px;background:linear-gradient(90deg,var(--surface-2) 25%,var(--line) 37%,var(--surface-2) 63%);background-size:400% 100%;animation:shimmer 1.2s ease infinite}
@@ -73,12 +75,14 @@
 
 .lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;margin-top:10px;align-items:start}
 .lanes .stage{margin-top:0}
-.compact .grid{grid-template-columns:1fr}
-.compact .card{border-right:0;border-bottom:1px solid var(--line);padding:16px 18px}
-.compact .card:last-child{border-bottom:0}
+.compact .grid{grid-template-columns:minmax(0,1fr)}
+.compact .card{border-right:0;border-bottom:1px solid var(--line);padding:16px 14px}
+.compact .card:last-child{border-top:0;border-bottom:0}
 .compact .stageHeader{flex-direction:column;padding:16px 18px}
 .compact .stageHeader strong{font-size:17px}
 .compact .stageHeader small{text-transform:none;letter-spacing:0;font-size:13px}
+.compact .tableWrap table{font-size:11.5px}
+.compact .tableWrap th,.compact .tableWrap td{padding:8px 3.5px}
 .compact .input p{max-height:150px;overflow:auto}
 .footerStandalone{margin-top:14px;border:1px solid var(--line);border-radius:22px;background:var(--surface)}
 .note{color:var(--muted);font-size:15px;line-height:1.55;max-width:560px}
@@ -87,10 +91,10 @@
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes shimmer{from{background-position:100% 0}to{background-position:0 0}}
 
-@media (max-width:980px){
-  .grid{grid-template-columns:1fr}
+@media (max-width:720px){
+  .grid{grid-template-columns:minmax(0,1fr)}
   .card{border-right:0;border-bottom:1px solid var(--line)}
-  .card:last-child{border-bottom:0}
+  .card:last-child{border-top:0;border-bottom:0}
   .stageFooter{flex-direction:column;align-items:stretch}
 }
 @media (max-width:620px){
@@ -103,4 +107,7 @@
   .stageHeader{flex-direction:column}
   .examples button{text-align:left}
   .examples{justify-content:flex-start}
+  .card{padding:20px 16px}
+  .tableWrap table{font-size:12.5px}
+  .tableWrap th,.tableWrap td{padding:8px 6px}
 }
