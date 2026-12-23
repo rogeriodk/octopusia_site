@@ -5,7 +5,7 @@ import { CONTACT, whatsappLink } from "../lib/contact";
 const steps = [
   { n: "01", title: "Descreva o processo", text: "Qualquer rotina que toma tempo da equipe: pedidos, documentos, atendimento, conferências, relatórios." },
   { n: "02", title: "Veja a IA trabalhando", text: "Em segundos a solução aparece rodando com dados de exemplo: o que chega, o que a IA faz e o resultado pronto." },
-  { n: "03", title: "Coloque na operação", text: "Um diagnóstico com a equipe mapeia o processo e termina em uma proposta. Depois, implantamos conectado aos seus sistemas." }
+  { n: "03", title: "Coloque na operação", text: "Um diagnóstico gratuito com a equipe mapeia o processo e termina em uma proposta. Depois, implantamos conectado aos seus sistemas." }
 ];
 
 const areas = [
@@ -121,7 +121,7 @@ export default function Home() {
       <section className="finalCta" id="contato">
         <div className="wrap finalInner">
           <h2>Pronto para colocar a IA para trabalhar?</h2>
-          <p>Converse com o assistente agora e marque o diagnóstico com a equipe. Ou fale com a gente pelo canal que preferir.</p>
+          <p>Converse com o assistente agora e marque o diagnóstico gratuito com a equipe. Ou fale com a gente pelo canal que preferir.</p>
           <div className="finalActions">
             <ChatButton className="btn btnPrimary">Conversar agora <span aria-hidden="true">→</span></ChatButton>
             {whatsapp && <a className="btn btnGhost" href={whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>}
