@@ -36,7 +36,7 @@ function renderRich(text: string) {
 
 const initialMessage: Message = {
   role: "assistant",
-  content: "Olá! Sou o assistente da OCTOPUS IA. Posso explicar o que fazemos, conversar sobre um processo da sua empresa e marcar um diagnóstico com a equipe."
+  content: "Olá! Sou o assistente da OCTOPUS IA. Posso explicar o que fazemos, conversar sobre um processo da sua empresa e marcar um diagnóstico gratuito com a equipe."
 };
 
 const OPEN_DELAY_MS = 420;
