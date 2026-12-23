@@ -2,14 +2,14 @@
   "schemaVersion": 1,
   "kind": "deploy",
   "environment": "homologacao",
-  "commit": "627b62ebf57d8c67cd74d316b82ecdcb6d007f53",
-  "runId": "51407909979",
+  "commit": "8b0cd1864942293f8895820b252d83ba9db2aef7",
+  "runId": "51411138299",
   "baseUrl": "https://homolog.octopusia.org",
   "configuration": {
     "homologBaseUrlPresent": true,
     "easypanelDeployUrlPresent": null
   },
-  "createdAt": "2026-12-23T18:36:45.334Z",
+  "createdAt": "2026-12-23T18:52:59.480Z",
   "diagnosis": "OK",
   "summary": {
     "total": 8,
@@ -57,6 +57,6 @@
     "reachable": true,
     "ok": true,
     "service": "octopus-ia-site",
-    "commit": "627b62ebf57d8c67cd74d316b82ecdcb6d007f53"
+    "commit": "8b0cd1864942293f8895820b252d83ba9db2aef7"
   }
 }
