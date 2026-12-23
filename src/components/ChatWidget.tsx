@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
-import { CHAT_EVENT, type ChatRequest } from "../lib/chat-events";
+import { avisarUso, CHAT_EVENT, type ChatRequest } from "../lib/chat-events";
 import { QUICK_PROMPTS } from "../lib/octopus-knowledge";
 
 type Message = { role: "user" | "assistant"; content: string };
@@ -160,6 +160,7 @@ export default function ChatWidget() {
         return next;
       });
     } finally {
+      avisarUso();
       setBusy(false);
       inputRef.current?.focus({ preventScroll: true });
     }

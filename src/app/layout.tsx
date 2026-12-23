@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BrandLogo } from "@/components/BrandLogo";
+import Camuflagem from "@/components/Camuflagem";
 import ChatButton from "@/components/ChatButton";
 import ChatWidget from "@/components/ChatWidget";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -91,6 +92,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </footer>
 
         <ChatWidget />
+        <Camuflagem />
         <VisitCounter />
       </body>
     </html>

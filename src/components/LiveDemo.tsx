@@ -2,7 +2,7 @@
 
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { DEMO_EXAMPLES, parsePartialJson, type Demo } from "../lib/demo";
-import { openChat } from "../lib/chat-events";
+import { avisarUso, openChat } from "../lib/chat-events";
 import styles from "./LiveDemo.module.css";
 
 type Phase = "running" | "done" | "error";
@@ -158,6 +158,7 @@ export default function LiveDemo() {
       const final = parsePartialJson(raw) as PartialDemo | null;
       if (!final?.resultado?.titulo) throw new Error("A demonstração veio incompleta. Tente de novo.");
       patch(index, { demo: final, phase: "done", end: Date.now() });
+      avisarUso();
     } catch (caught) {
       patch(index, {
         phase: "error",
