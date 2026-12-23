@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "kind": "ci",
   "environment": "homologacao",
-  "commit": "6b302a566af6e727c3d48e92537a75e6c494d954",
-  "runId": "47514824236",
+  "commit": "7792039c4ca6a8a2510bc3d77c02ccc2e83ebd3d",
+  "runId": "51324334371",
   "applicationVersion": "0.1.0",
-  "createdAt": "2026-12-05T11:32:11.289Z",
+  "createdAt": "2026-12-23T11:47:55.155Z",
   "summary": {
     "total": 7,
     "passed": 7,

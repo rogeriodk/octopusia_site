@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "kind": "security",
+  "environment": "homologacao",
+  "commit": "7792039c4ca6a8a2510bc3d77c02ccc2e83ebd3d",
+  "runId": "51324334371",
+  "createdAt": "2026-12-23T11:47:17.107Z",
+  "scanStatus": "SUCCESS",
+  "blocking": false,
+  "summary": {
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "vulnerabilities": []
+}
