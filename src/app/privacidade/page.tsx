@@ -32,6 +32,7 @@ export default function PrivacyPage() {
               <tr><td>Diagnóstico marcado na conversa</td><td>Nome, empresa, e-mail, WhatsApp e o horário escolhido</td><td>Marcar o diagnóstico, enviar o convite da reunião e falar com você</td><td>Procedimentos preliminares a contrato (art. 7º, V)</td></tr>
               <tr><td>Clientes e fornecedores</td><td>Dados de contato dos representantes, cobrança e notas fiscais</td><td>Executar o contrato e cumprir obrigações fiscais</td><td>Execução de contrato e obrigação legal (art. 7º, V e II)</td></tr>
               <tr><td>Prospecção comercial</td><td>Nome, cargo, empresa e contatos profissionais de fontes públicas</td><td>Apresentar nossos serviços a empresas que podem se interessar</td><td>Legítimo interesse (art. 7º, IX)</td></tr>
+              <tr><td>Contagem de visitas</td><td>Só totais por dia: página de entrada e tipo de origem (por exemplo, Google ou LinkedIn). Não guarda IP nem identifica você</td><td>Saber quantas pessoas visitam o site</td><td>Dados sem identificação (art. 12)</td></tr>
               <tr><td>Navegação</td><td>Endereço IP e dados técnicos de acesso</td><td>Manter o site funcionando e seguro</td><td>Legítimo interesse (art. 7º, IX)</td></tr>
             </tbody>
           </table>
@@ -53,7 +54,7 @@ export default function PrivacyPage() {
         </ul>
 
         <h2>7. Cookies e armazenamento no navegador</h2>
-        <p>Este site não usa cookies de publicidade nem de análise. Guardamos no seu navegador apenas a sua preferência de tema (claro ou escuro), que você pode apagar a qualquer momento nas configurações do navegador.</p>
+        <p>Este site não usa cookies de publicidade nem de análise. A contagem de visitas não usa cookies e não guarda nada no seu navegador. Guardamos no seu navegador apenas a sua preferência de tema (claro ou escuro), que você pode apagar a qualquer momento nas configurações do navegador.</p>
 
         <h2>8. Seus direitos</h2>
         <p>Você pode pedir, sem custo, confirmação e acesso aos seus dados, correção, exclusão, anonimização ou bloqueio, portabilidade, informação sobre compartilhamento, revogação do consentimento e oposição ao tratamento baseado em legítimo interesse, incluindo parar de receber contatos comerciais. Respondemos em até 15 dias. Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).</p>
