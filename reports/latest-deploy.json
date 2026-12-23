@@ -9,13 +9,13 @@
     "homologBaseUrlPresent": true,
     "easypanelDeployUrlPresent": null
   },
-  "createdAt": "2026-12-23T11:55:04.865Z",
-  "diagnosis": "REVISION_MISMATCH",
+  "createdAt": "2026-12-23T12:36:49.116Z",
+  "diagnosis": "OK",
   "summary": {
     "total": 8,
-    "passed": 2,
-    "failed": 1,
-    "warned": 5
+    "passed": 8,
+    "failed": 0,
+    "warned": 0
   },
   "cases": [
     {
@@ -28,35 +28,35 @@
     },
     {
       "name": "health",
-      "status": "FAILURE"
+      "status": "SUCCESS"
     },
     {
       "name": "smoke",
-      "status": "SKIPPED"
+      "status": "SUCCESS"
     },
     {
       "name": "ai-live",
-      "status": "SKIPPED"
+      "status": "SUCCESS"
     },
     {
       "name": "ui-setup",
-      "status": "SKIPPED"
+      "status": "SUCCESS"
     },
     {
       "name": "ui-live",
-      "status": "SKIPPED"
+      "status": "SUCCESS"
     },
     {
       "name": "regression",
-      "status": "SKIPPED"
+      "status": "SUCCESS"
     }
   ],
   "healthObservation": {
-    "attempts": 36,
+    "attempts": 4,
     "httpCode": "200",
     "reachable": true,
     "ok": true,
     "service": "octopus-ia-site",
-    "commit": "6b302a566af6e727c3d48e92537a75e6c494d954"
+    "commit": "7792039c4ca6a8a2510bc3d77c02ccc2e83ebd3d"
   }
 }
